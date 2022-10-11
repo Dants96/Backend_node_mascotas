@@ -1,6 +1,6 @@
 # Diplomado_taller_unidad2_backEnd
 
-# athor
+# author
     -- Daniel Tutistar
     -- Kevin Yama 
 
