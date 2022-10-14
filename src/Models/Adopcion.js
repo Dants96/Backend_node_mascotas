@@ -17,9 +17,6 @@ const Adopcion = conexion.define('adoption', {
     tipo_documento_adoptante: {
         type: DataTypes.CHAR(3)                
     },
-    fecha_nacimiento: {
-        type: DataTypes.DATE
-    },
     numero_documento_adoptante: {
         type: DataTypes.STRING
     },
