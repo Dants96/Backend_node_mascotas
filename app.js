@@ -5,9 +5,11 @@ import { TipoAnimal } from "./src/Models/TipoAnimal.js";
 import { Raza } from "./src/Models/Raza.js";
 import { Mascota } from "./src/Models/Mascota.js";
 import { Adopcion } from "./src/Models/Adopcion.js";
+import { routes } from "./src/Routes/Routes.js";
 
 dotenv.config();
 const app = express();
+app.use(routes);
 
 conexion.authenticate({
         force: true
