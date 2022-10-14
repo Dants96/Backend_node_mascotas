@@ -14,7 +14,7 @@ const adoptarMascota = async (req, res) => {
         } = req.body;
 
         const existe = await Mascota.count({where :{id:idMascota}});
-        if(existe < 0) res.status(200).json({errorMesagge: `No se encontro mascota con id ${idMascota}`});
+        if(existe < 0) res.status(400).json({});
 
         const adopcion = await Adopcion.create({
             id_mascota: idMascota,
@@ -25,7 +25,7 @@ const adoptarMascota = async (req, res) => {
             correo_adoptante: correoAdoptante
         });
         
-        res.status(200).json({mesagge: `${adopcion.id}`});
+        res.status(200).json(adopcion);
     } catch (error) {
         res.status(400).json({ errorMesagge: `${error}`});
     }

@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { adoptarMascota } from "../Controllers/AdoptionController.js";
+import { getMascotas, posMascotas, putMascota, delMascota } from "../Controllers/MascotaController.js";
 import { getRaza } from "../Controllers/RazaController.js";
 
 const routes = Router();
@@ -20,7 +21,11 @@ routes.route("/Adopcion").post(adoptarMascota);
 //Razas
 routes.route("/Razas/:id?").get(getRaza);
 //Mascotas
-routes.route("Mascotas/")
+routes.route("Mascotas/:id?")
+    .get(getMascotas)
+    .post(posMascotas)
+    .put(putMascota)
+    .delete(delMascota);
 
 
 export {routes}

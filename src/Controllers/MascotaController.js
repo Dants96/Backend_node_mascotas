@@ -23,5 +23,61 @@ const getMascotas = async (req, res) => {
     }
 }
 
+const posMascotas = async (req, res) => {
+    try {
+        const {nombre:nombreMascota, id_raza:idRaza, fecha_nacimiento:fechaNacimiento} = req.body;
+        const razaMascota = await Raza.findByPk(idRaza);
+        if(!razaMascota) res.estatus(400).json({});
+        
+        const newMascota = await Mascota.create({
+            nombre: nombreMascota,
+            fechaNacimiento: fechaNacimiento,
+            id_raza : idRaza 
+        });
+        res.status(200).json(newMascota);        
 
-export {getMascotas}
+    } catch (error) {
+        res.status(400).json({ errorMesagge: `${error}`});
+    }
+}
+
+
+const putMascota = async (req, res) => {
+    try {
+        const {id:idMasota} = req.params;
+        const {nombre:nombreMascota, id_raza:idRaza, fecha_nacimiento:fechaNacimiento} = req.body;
+
+        const currMascota = await Mascota.findByPk(idMasota);
+        if(!currMascota) res.status(404).json({});
+
+        currMascota.nombre = nombreMascota;
+        currMascota.id_raza = idRaza;
+        currMascota.fecha_nacimiento = fechaNacimiento;
+
+        await currMascota.save();
+
+        res.status(200).json(currMascota);
+
+    } catch (error) {
+        
+    }
+}
+
+
+const delMascota = async (req, res) => {
+    try {
+        const {id:idMascota} = res.params;
+        const currMascota = await Mascota.findByPk(idMascota);
+        if(!currMascota) res.status(404).json({});
+
+        await Mascota.destroy({where: {id: idMascota}});
+        res.status(200).json({body:{id:idMascota}});
+
+
+    } catch (error) {
+        
+    }
+}
+
+
+export {getMascotas, posMascotas, putMascota, delMascota}
