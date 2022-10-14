@@ -13,15 +13,11 @@ const Raza = conexion.define('raza', {
     },
     descripcion: {
         type: DataTypes.TEXT
-    },
-    id_tipo_animal: {
-        type: DataTypes.INTEGER
-    }    
+    }
+},{
+    underscored: true
 });
 
-Raza.belongsTo(TipoAnimal, {
-    foreignKey: 'id',
-    target_key: 'id_tipo_animal'
-});
+Raza.belongsTo(TipoAnimal, { as: 'tipo_animal'});
 
 export {Raza}

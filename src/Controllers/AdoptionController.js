@@ -17,7 +17,7 @@ const adoptarMascota = async (req, res) => {
         if(existe < 0) res.status(400).json({});
 
         const adopcion = await Adopcion.create({
-            id_mascota: idMascota,
+            mascota_id: idMascota,
             nomnombre_adoptante: nomAdoptante,
             tipo_documento_adoptante: TipoIdAdoptante,
             numero_documento_adoptante: NumIdAdoptante,

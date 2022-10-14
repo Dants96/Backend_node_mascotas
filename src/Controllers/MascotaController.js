@@ -1,3 +1,4 @@
+import { Op } from "sequelize";
 import { Mascota } from "../Models/Mascota.js";
 import { Raza } from "../Models/Raza.js";
 
@@ -9,11 +10,18 @@ const getMascotas = async (req, res) => {
             res.status(200).json(mascotaPorId);
         }else{
             const idTipoAnimal = req.body.id_tipo_animal;
+            const estadoAdopcion = req.bady.estado_adopcion || false;
             const mascotas = await !idTipoAnimal ? Mascota.findAll() : Mascota.findAll({
                 include: [{
                         model: Raza,
                         required: true,
-                        where: {id_tipo_animal: idTipoAnimal}
+                        where: {
+                            [Op.and]: [{
+                                tipo_animal_id: idTipoAnimal
+                            }, {
+                                adoptado: estadoAdopcion
+                            }]
+                        }
                 }]
             });
             res.status(200).json(mascotas);
@@ -32,7 +40,7 @@ const posMascotas = async (req, res) => {
         const newMascota = await Mascota.create({
             nombre: nombreMascota,
             fechaNacimiento: fechaNacimiento,
-            id_raza : idRaza 
+            raza_id : idRaza 
         });
         res.status(200).json(newMascota);        
 

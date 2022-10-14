@@ -17,15 +17,11 @@ const Mascota = conexion.define('pet', {
     adoptado: {
         type: DataTypes.BOOLEAN,
         defaultValue: false
-    },
-    id_raza: {
-        type: DataTypes.INTEGER
-    }    
+    }
+},{
+    underscored: true
 });
 
-Mascota.belongsTo(Raza, {
-    foreignKey: 'id',
-    target_key: 'id_raza'
-});
+Mascota.belongsTo(Raza, { as: 'raza'});
 
 export {Mascota}

@@ -8,9 +8,6 @@ const Adopcion = conexion.define('adoption', {
         primaryKey: true,
         autoIncrement: true
     },
-    id_mascota: {
-        type: DataTypes.INTEGER
-    },
     nombre_adoptante: {
         type: DataTypes.STRING
     },
@@ -32,11 +29,10 @@ const Adopcion = conexion.define('adoption', {
         
     },
    
+},{
+    underscored: true
 });
 
-Adopcion.hasOne(Mascota, {
-    foreignKey: 'id',
-    target_key: 'id_mascota'
-});
+Adopcion.belongsTo(Mascota, {as: 'mascota', targetKey: 'id'});
 
 export {Adopcion}

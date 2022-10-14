@@ -7,8 +7,8 @@ const routes = Router();
 
 routes.get('/aa/:idA?', (req, res) => {
     const {idA} = req.params;
-    console.log(req.params);
-    console.log(idA);
+    console.log(req.body);
+    
     if(idA){
         res.send("test funcional router validado el slash " + idA);
     }else{
