@@ -21,7 +21,7 @@ routes.route("/Adopcion").post(adoptarMascota);
 //Razas
 routes.route("/Razas/:id?").get(getRaza);
 //Mascotas
-routes.route("Mascotas/:id?")
+routes.route("/Mascotas/:id?")
     .get(getMascotas)
     .post(posMascotas)
     .put(putMascota)

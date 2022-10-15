@@ -9,16 +9,20 @@ const Adopcion = conexion.define('adoption', {
         autoIncrement: true
     },
     nombre_adoptante: {
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
+        allowNull: false
     },
     tipo_documento_adoptante: {
-        type: DataTypes.CHAR(3)                
+        type: DataTypes.CHAR(3),
+        allowNull: false                
     },
     numero_documento_adoptante: {
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
+        allowNull: false
     },
     telefono_adoptante: {
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
+        allowNull: false
     },
     correo_adoptante:{
         type: DataTypes.STRING

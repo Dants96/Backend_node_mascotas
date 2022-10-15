@@ -12,11 +12,14 @@ const Mascota = conexion.define('pet', {
         type: DataTypes.STRING
     },
     fecha_nacimiento: {
-        type: DataTypes.DATE
+        type: DataTypes.DATEONLY
     },
     adoptado: {
         type: DataTypes.BOOLEAN,
         defaultValue: false
+    },
+    foto: {
+        type: DataTypes.TEXT        
     }
 },{
     underscored: true

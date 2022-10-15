@@ -6,24 +6,43 @@ const getMascotas = async (req, res) => {
     try {
         const {id} = req.params;
         if(id){
-            const mascotaPorId = await Mascota.findByPk(id);
+            const mascotaPorId = await Mascota.findByPk(id, {include: [{
+                model: Raza,
+                as: 'raza',
+                required: true               
+            }]});
             res.status(200).json(mascotaPorId);
         }else{
             const idTipoAnimal = req.body.id_tipo_animal;
-            const estadoAdopcion = req.bady.estado_adopcion || false;
-            const mascotas = await !idTipoAnimal ? Mascota.findAll() : Mascota.findAll({
-                include: [{
+            const estadoAdopcion = req.body.estado_adopcion || false;
+            const mascotas = !idTipoAnimal ? 
+                await Mascota.findAll({
+                    attributes: {exclude: ['razaId']},           
+                    include: [{
                         model: Raza,
+                        as: 'raza',
+                        required: true,                       
+                        attributes: ["id", "nombre"]
+                    }],
+                    where: {
+                        adoptado: estadoAdopcion
+                }}) :
+                await Mascota.findAll({    
+                    attributes: {exclude: ['razaId']},           
+                    include: [{
+                        model: Raza,
+                        as: 'raza',
                         required: true,
                         where: {
-                            [Op.and]: [{
-                                tipo_animal_id: idTipoAnimal
-                            }, {
-                                adoptado: estadoAdopcion
-                            }]
-                        }
-                }]
-            });
+                            tipo_animal_id: idTipoAnimal
+                        },
+                        attributes: ["id", "nombre"]
+                    }],
+                    where: {
+                        adoptado: estadoAdopcion
+                    }
+                });
+                
             res.status(200).json(mascotas);
         }
     } catch (error) {
