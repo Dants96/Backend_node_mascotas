@@ -1,4 +1,5 @@
 import { Raza } from "../Models/Raza.js";
+import { TipoAnimal } from "../Models/TipoAnimal.js";
 
 
 const getRaza = async (req, res) => {
@@ -6,13 +7,27 @@ const getRaza = async (req, res) => {
         const {id} = req.params;
         const conDescripcion = req.body.decripcion;
         if(id){
-            const razaPorId = conDescripcion == true ? await Raza.findByPk(id) : await Raza.findByPk(id, {
-                attributes: ['id', 'nombre']
-            });
+            const razaPorId = conDescripcion == true ? await Raza.findByPk(id) : await Raza.findByPk(id);
             res.status(200).json(razaPorId);
         }else{
-            const razas = conDescripcion == true ? await Raza.findAll() : await Raza.findAll({
-                attributes: ['id', 'nombre']
+            const razas = conDescripcion == true ? 
+            await Raza.findAll({
+                attributes: ['id', 'nombre', "descripcion"],
+                include: [{
+                    model: TipoAnimal,
+                    as: "tipo_animal",
+                    required: true,
+                    attributes: ["id", "nombre"]
+                }]
+            }) : 
+            await Raza.findAll({
+                attributes: ['id', 'nombre'],
+                include: [{
+                    model: TipoAnimal,
+                    as: "tipo_animal",
+                    required: true,
+                    attributes: ["id", "nombre"]
+                }]
             });
             res.status(200).json(razas);
         }
