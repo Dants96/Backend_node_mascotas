@@ -3,12 +3,13 @@ import bodyParser from "body-parser";
 import * as dotenv from "dotenv";
 import { conexion } from "./src/Database/Database.js";
 import { routes } from "./src/Routes/Routes.js";
-
+import cors from "cors";
 
 dotenv.config();
 const app = express();
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
+app.use(cors());
 app.use(routes);
 
 conexion.authenticate({
