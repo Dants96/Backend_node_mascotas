@@ -55,15 +55,19 @@ const posMascotas = async (req, res) => {
         console.log(req.body)
         const {nombre:nombreMascota, id_raza:idRaza, fecha_nacimiento:fechaNacimiento, foto:fotoMascota} = req.body;
         console.log(nombreMascota, idRaza, fechaNacimiento);
-        const razaMascota = await Raza.findByPk(idRaza);
+        const razaMascota = await Raza.findByPk(idRaza, {attributes: ["id", "nombre"]});
         if(!razaMascota) res.estatus(400).json({});
         
-        const newMascota = await Mascota.create({
+        let newMascota = await Mascota.create({
             nombre: nombreMascota,
             fecha_nacimiento: fechaNacimiento,
             razaId : idRaza,
             foto: fotoMascota
         });
+
+        newMascota = newMascota.toJSON();
+        newMascota.raza = razaMascota.toJSON();
+
         res.status(200).json(newMascota);        
 
     } catch (error) {
