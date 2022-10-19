@@ -1,4 +1,3 @@
-import { Op } from "sequelize";
 import { Mascota } from "../Models/Mascota.js";
 import { Raza } from "../Models/Raza.js";
 
@@ -12,30 +11,59 @@ const getMascotas = async (req, res) => {
                 required: true               
             }]});
             res.status(200).json(mascotaPorId);
-        }else{
+        }else{            
             const idTipoAnimal = req.query.id_tipo_animal;
+            const estadoMAscota = req.query.estado_adopcion; //NOADOPTADOS
+            let mascotas = {};
+
+            if(estadoMAscota == 'NOADOPTADOS'){
+                mascotas = !idTipoAnimal ? 
+                    await Mascota.findAll({
+                        attributes: {exclude: ['razaId']},
+                        where:{adoptado:false},           
+                        include: [{
+                            model: Raza,
+                            as: 'raza',
+                            required: true,                       
+                            attributes: ["id", "nombre"]
+                        }]}) :
+                    await Mascota.findAll({    
+                        attributes: {exclude: ['razaId']},   
+                        where:{adoptado:false},        
+                        include: [{
+                            model: Raza,
+                            as: 'raza',
+                            required: true,
+                            where: {
+                                tipo_animal_id: idTipoAnimal
+                            },
+                            attributes: ["id", "nombre"]
+                        }]
+                    });
+            }else{
+                mascotas = !idTipoAnimal ? 
+                    await Mascota.findAll({
+                        attributes: {exclude: ['razaId']},           
+                        include: [{
+                            model: Raza,
+                            as: 'raza',
+                            required: true,                       
+                            attributes: ["id", "nombre"]
+                        }]}) :
+                    await Mascota.findAll({    
+                        attributes: {exclude: ['razaId']},           
+                        include: [{
+                            model: Raza,
+                            as: 'raza',
+                            required: true,
+                            where: {
+                                tipo_animal_id: idTipoAnimal
+                            },
+                            attributes: ["id", "nombre"]
+                        }]
+                    });
+            }
             
-            const mascotas = !idTipoAnimal ? 
-                await Mascota.findAll({
-                    attributes: {exclude: ['razaId']},           
-                    include: [{
-                        model: Raza,
-                        as: 'raza',
-                        required: true,                       
-                        attributes: ["id", "nombre"]
-                    }]}) :
-                await Mascota.findAll({    
-                    attributes: {exclude: ['razaId']},           
-                    include: [{
-                        model: Raza,
-                        as: 'raza',
-                        required: true,
-                        where: {
-                            tipo_animal_id: idTipoAnimal
-                        },
-                        attributes: ["id", "nombre"]
-                    }]
-                });
                 
             res.status(200).json(mascotas);                
         }
