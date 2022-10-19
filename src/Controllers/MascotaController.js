@@ -13,8 +13,8 @@ const getMascotas = async (req, res) => {
             }]});
             res.status(200).json(mascotaPorId);
         }else{
-            const idTipoAnimal = req.body.id_tipo_animal;
-            const estadoAdopcion = req.body.estado_adopcion || false;
+            const idTipoAnimal = req.query.id_tipo_animal;
+            
             const mascotas = !idTipoAnimal ? 
                 await Mascota.findAll({
                     attributes: {exclude: ['razaId']},           
@@ -23,10 +23,7 @@ const getMascotas = async (req, res) => {
                         as: 'raza',
                         required: true,                       
                         attributes: ["id", "nombre"]
-                    }],
-                    where: {
-                        adoptado: estadoAdopcion
-                }}) :
+                    }]}) :
                 await Mascota.findAll({    
                     attributes: {exclude: ['razaId']},           
                     include: [{
@@ -37,13 +34,10 @@ const getMascotas = async (req, res) => {
                             tipo_animal_id: idTipoAnimal
                         },
                         attributes: ["id", "nombre"]
-                    }],
-                    where: {
-                        adoptado: estadoAdopcion
-                    }
+                    }]
                 });
                 
-            res.status(200).json(mascotas);
+            res.status(200).json(mascotas);                
         }
     } catch (error) {
         res.status(400).json({ errorMesagge: `${error}`});
@@ -79,7 +73,7 @@ const posMascotas = async (req, res) => {
 const putMascota = async (req, res) => {
     try {
         const {id:idMasota} = req.params;
-        const {nombre:nombreMascota, id_raza:idRaza, fecha_nacimiento:fechaNacimiento} = req.body;
+        const {nombre:nombreMascota, id_raza:idRaza, fecha_nacimiento:fechaNacimiento, foto:foto} = req.body;
 
         const currMascota = await Mascota.findByPk(idMasota);
         if(!currMascota) res.status(404).json({});
@@ -87,6 +81,7 @@ const putMascota = async (req, res) => {
         currMascota.nombre = nombreMascota;
         currMascota.id_raza = idRaza;
         currMascota.fecha_nacimiento = fechaNacimiento;
+        currMascota.foto = foto;
 
         await currMascota.save();
 
@@ -100,7 +95,7 @@ const putMascota = async (req, res) => {
 
 const delMascota = async (req, res) => {
     try {
-        const {id:idMascota} = res.params;
+        const {id:idMascota} = req.params;
         const currMascota = await Mascota.findByPk(idMascota);
         if(!currMascota) res.status(404).json({});
 
