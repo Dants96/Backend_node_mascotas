@@ -4,11 +4,6 @@ import { Mascota } from "../Models/Mascota.js";
 
 const adoptarMascota = async (req, res) => {
     try {
-<<<<<<< HEAD
-
-=======
-        console.log(req.body);
->>>>>>> 1b25764e98542780744fcd20ee71876683ce7e63
         const {
             nombre_adoptante:nomAdoptante,
             correo_adoptante:correoAdoptante,
