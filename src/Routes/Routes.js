@@ -5,15 +5,8 @@ import { getRaza } from "../Controllers/RazaController.js";
 
 const routes = Router();
 
-routes.get('/aa/:idA?', (req, res) => {
-    const {idA} = req.params;
-    console.log(req.body);
-    
-    if(idA){
-        res.send("test funcional router validado el slash " + idA);
-    }else{
-        res.send("En teoria no se ingreso ningun slash id");
-    }
+routes.get('/aaa/:idA?', (req, res) => {
+    res.send("Taller_unidad2_backEnd");
 });
 
 //Adopcion de mascota

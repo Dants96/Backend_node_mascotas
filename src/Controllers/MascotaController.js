@@ -116,7 +116,7 @@ const putMascota = async (req, res) => {
         res.status(200).json(currMascota);
 
     } catch (error) {
-        
+        res.status(400).json({ errorMesagge: `${error}`});
     }
 }
 
@@ -132,7 +132,7 @@ const delMascota = async (req, res) => {
 
 
     } catch (error) {
-        
+        res.status(400).json({ errorMesagge: `${error}`});
     }
 }
 
