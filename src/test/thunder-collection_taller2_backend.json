@@ -1,0 +1,135 @@
+{
+    "client": "Thunder Client",
+    "collectionName": "taller2_backend",
+    "dateExported": "2022-10-20T05:28:47.191Z",
+    "version": "1.1",
+    "folders": [],
+    "requests": [{
+        "_id": "f2bba5a8-8246-46c1-bda8-87dee0db362b",
+        "colId": "95a38985-9b7e-43ca-88ed-470465655829",
+        "containerId": "",
+        "name": "Mascotas_taller2_backend_get",
+        "url": "http://localhost:5000/Mascotas/?estado_adopcion=NOADOPTADOS&id_tipo_animal=1",
+        "method": "GET",
+        "sortNum": 10000,
+        "created": "2022-10-15T02:02:15.994Z",
+        "modified": "2022-10-20T05:02:19.558Z",
+        "headers": [{
+            "name": "Content-Type",
+            "value": "application/json"
+        }, {
+            "name": "Access-Control-Allow-Origin",
+            "value": "*"
+        }],
+        "params": [{
+            "name": "estado_adopcion",
+            "value": "NOADOPTADOS",
+            "isPath": false
+        }, {
+            "name": "id_tipo_animal",
+            "value": "1",
+            "isPath": false
+        }],
+        "tests": []
+    }, {
+        "_id": "d15809cb-1e03-47c8-907f-fd6142ecda37",
+        "colId": "95a38985-9b7e-43ca-88ed-470465655829",
+        "containerId": "",
+        "name": "Raza_taller2_backend_get ",
+        "url": "http://localhost:5000/Razas/",
+        "method": "GET",
+        "sortNum": 15000,
+        "created": "2022-10-15T20:01:34.964Z",
+        "modified": "2022-10-20T04:48:09.910Z",
+        "headers": [{
+            "name": "Content-Type",
+            "value": "application/json"
+        }],
+        "params": [],
+        "body": {
+            "type": "json",
+            "raw": "{\"decripcion\": true}",
+            "form": []
+        },
+        "tests": []
+    }, {
+        "_id": "577426ce-4cb2-4d0f-b4de-32075ea1ac4b",
+        "colId": "95a38985-9b7e-43ca-88ed-470465655829",
+        "containerId": "",
+        "name": "Mascota_taller2_backend Post",
+        "url": "http://localhost:5000/Mascotas/",
+        "method": "POST",
+        "sortNum": 20000,
+        "created": "2022-10-15T02:02:47.271Z",
+        "modified": "2022-10-20T05:05:03.046Z",
+        "headers": [{
+            "name": "Content-Type",
+            "value": "application/json"
+        }],
+        "params": [],
+        "body": {
+            "type": "json",
+            "raw": "{\n  \"nombre\": \"Jack\",\n  \"id_raza\": 19,\n  \"fecha_nacimiento\": \"2022-04-13\",\n  \"foto\": \"https://st2.depositphotos.com/1011352/5361/i/600/depositphotos_53619879-stock-photo-french-bulldog-with-huge-smile.jpg\"\n}",
+            "form": []
+        },
+        "tests": []
+    }, {
+        "_id": "bbc30453-389c-45b0-878c-3f9356ca8ab4",
+        "colId": "95a38985-9b7e-43ca-88ed-470465655829",
+        "containerId": "",
+        "name": "Mascota_taller2_backend Put",
+        "url": "http://localhost:5000/Mascotas/19",
+        "method": "PUT",
+        "sortNum": 30000,
+        "created": "2022-10-20T05:07:34.215Z",
+        "modified": "2022-10-20T05:08:40.960Z",
+        "headers": [{
+            "name": "Content-Type",
+            "value": "application/json"
+        }],
+        "params": [],
+        "body": {
+            "type": "json",
+            "raw": "{\n  \"nombre\": \"Jackie\",\n  \"id_raza\": 18,\n  \"fecha_nacimiento\": \"2022-02-13\",\n  \"foto\": \"https://st2.depositphotos.com/1011352/5361/i/600/depositphotos_53619879-stock-photo-french-bulldog-with-huge-smile.jpg\"\n}",
+            "form": []
+        },
+        "tests": []
+    }, {
+        "_id": "1fbff1ee-8021-4744-a2b2-205e684f30d8",
+        "colId": "95a38985-9b7e-43ca-88ed-470465655829",
+        "containerId": "",
+        "name": "Adopcion_taller_backend",
+        "url": "http://localhost:5000/Adopcion/",
+        "method": "POST",
+        "sortNum": 30000,
+        "created": "2022-10-20T05:12:28.310Z",
+        "modified": "2022-10-20T05:20:04.024Z",
+        "headers": [{
+            "name": "Content-Type",
+            "value": "application/json"
+        }],
+        "params": [],
+        "body": {
+            "type": "json",
+            "raw": "{\n  \"nombre_adoptante\": \"Daniel Tutistar\",\n  \"correo_adoptante\": \"Daniel@yahoo.com\",\n  \"telefono_adoptante\": \"3164089267\",\n  \"tipo_documento_adoptante\": \"CC\",\n  \"numero_documento_adoptante\": \"98400407\",\n  \"id_mascota\": 5\n}",
+            "form": []
+        },
+        "tests": []
+    }, {
+        "_id": "febcad68-6692-40d5-9650-88ffd272c0de",
+        "colId": "95a38985-9b7e-43ca-88ed-470465655829",
+        "containerId": "",
+        "name": "Mascota_taller2_backend delete",
+        "url": "http://localhost:5000/Mascotas/19",
+        "method": "DELETE",
+        "sortNum": 40000,
+        "created": "2022-10-20T05:09:30.051Z",
+        "modified": "2022-10-20T05:10:51.795Z",
+        "headers": [{
+            "name": "Content-Type",
+            "value": "application/json"
+        }],
+        "params": [],
+        "tests": []
+    }]
+}
